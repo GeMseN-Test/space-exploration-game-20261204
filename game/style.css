@@ -1,0 +1,86 @@
+/* style.css — one job: the glass HUD. Amber/cyan on deep space, monospace,
+   dense but readable at a glance when the screenshot is shrunk. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #02040a; }
+body { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; color: #d7e6ff; }
+#app { position: relative; width: 1280px; height: 800px; margin: 0 auto; overflow: hidden; background: #05070f; }
+#game { position: absolute; left: 0; top: 0; display: block; }
+
+/* Top bar: resource figures across the top, always visible. */
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 46px;
+  display: flex; align-items: center; gap: 18px; padding: 0 14px;
+  background: rgba(6, 12, 24, 0.88); border-bottom: 1px solid rgba(120, 170, 230, 0.35);
+  z-index: 5;
+}
+.brand { color: #ffb84d; font-weight: bold; font-size: 17px; letter-spacing: 1px; white-space: nowrap; }
+.stat { font-size: 14px; white-space: nowrap; }
+.stat .label { color: #7fa8d8; margin-right: 6px; font-size: 11px; }
+.stat span:last-child { color: #fff; font-weight: bold; }
+.bar { display: inline-block; width: 70px; height: 8px; background: #1a2a44; vertical-align: middle; margin-left: 6px; }
+.bar-fill { display: block; height: 100%; background: #50d890; }
+.bar-fill.low { background: #ff5a4a; }
+
+/* Side panels: glass over the map. */
+#left, #right {
+  position: absolute; top: 56px; width: 218px; z-index: 5;
+  background: rgba(6, 12, 24, 0.82); border: 1px solid rgba(120, 170, 230, 0.3);
+  border-radius: 8px; padding: 10px 12px; font-size: 13px;
+}
+#left { left: 10px; }
+#right { right: 10px; width: 258px; }
+#left h2, #right h2 { font-size: 13px; color: #ffb84d; letter-spacing: 1px; margin-bottom: 8px; }
+#left h3 { font-size: 11px; color: #7fa8d8; margin: 10px 0 5px; letter-spacing: 1px; }
+#return-note { font-size: 12px; margin-bottom: 6px; }
+#return-note.ok { color: #50d890; }
+#return-note.warn { color: #ffb84d; }
+.blink { animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+#worlds, #sectors, #relics { color: #cfe6ff; margin-bottom: 3px; }
+.module { color: #5a7396; margin-bottom: 2px; }
+.module.on { color: #50ffaa; }
+.keys { color: #9db8d8; font-size: 12px; line-height: 1.5; }
+button {
+  display: block; width: 100%; margin-top: 8px; padding: 7px 0;
+  background: #12294a; color: #cfe6ff; border: 1px solid #3a6aa8; border-radius: 5px;
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+button:hover { background: #1a3a66; }
+.hint { font-size: 11px; color: #7fa8d8; margin-top: 8px; line-height: 1.4; }
+
+/* Discovery log rows. */
+.log-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(120, 170, 230, 0.15); }
+.log-time { color: #7fa8d8; font-size: 11px; white-space: nowrap; padding-top: 2px; }
+.log-title { color: #ffe1a1; font-size: 12px; font-weight: bold; }
+.log-detail { color: #9db8d8; font-size: 11px; line-height: 1.4; }
+.log-empty { color: #7fa8d8; font-size: 12px; line-height: 1.5; }
+
+#toast {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  background: rgba(6, 12, 24, 0.9); border: 1px solid rgba(255, 184, 77, 0.6);
+  color: #ffe1a1; padding: 8px 16px; border-radius: 6px; font-size: 14px; z-index: 6;
+}
+#toast:empty { display: none; }
+#credit {
+  position: absolute; bottom: 8px; left: 12px; z-index: 5;
+  color: rgba(160, 190, 230, 0.6); font-size: 11px;
+}
+
+/* Title / mission-complete overlay. */
+#overlay {
+  position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(3, 6, 14, 0.72);
+}
+#overlay h1 { color: #ffb84d; font-size: 44px; letter-spacing: 3px; margin-bottom: 14px; }
+#overlay p { max-width: 640px; color: #cfe6ff; font-size: 15px; line-height: 1.6; margin-bottom: 22px; }
+#overlay button { width: 220px; padding: 12px 0; font-size: 16px; background: #ffb84d; color: #101623; border: none; font-weight: bold; }
+#overlay button:hover { background: #ffc966; }
+/* Win panel: a centred card, map + HUD stay visible around it. */
+#overlay.win {
+  inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 680px; padding: 30px 34px; border: 1px solid rgba(255, 184, 77, 0.7);
+  border-radius: 12px; background: rgba(6, 12, 24, 0.94);
+}
+#overlay.win h1 { font-size: 30px; }
+#overlay.win p { font-size: 14px; }
